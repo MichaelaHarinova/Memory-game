@@ -1,5 +1,7 @@
 
 const totalNumOfCards = 20;
+const picturePool = [21, 2, 17, 16, 15, 14, 13, 12, 11, 1, 19, 18]
+    .map(number => `new-portraits/portrait-${number}.jpeg`);
 let playField = new Array(totalNumOfCards);
 let cardImages = new Array(totalNumOfCards / 2);
 let numberOfCardsFlipped = 0;
@@ -58,18 +60,13 @@ function generatePlayField() {
 
 
 function preLoadImages() {
-    //assign an image per unique value in the playField array. (getUniqueCard())
-    for (let i = 0; i < 10; i++) {
-        //choose random number between 0-25
-        let randomImage = Math.floor(Math.random() * 25);
-        //checks if the position in array is already taken or not, if yes - generates new random position
-        while (cardImages.indexOf(randomImage + ".jpg") !== -1) {
-            randomImage = Math.floor(Math.random() * 25);
-        }
-        //add the random image value on position i of the cardImages array
-        cardImages[i] = randomImage + ".jpg";
+    // Shuffle a copy so each game uses 10 distinct pictures from the pool.
+    const shuffled = [...picturePool];
+    for (let i = shuffled.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
     }
- //   console.log("card images", cardImages);
+    cardImages = shuffled.slice(0, totalNumOfCards / 2);
 }
 
 //interface
